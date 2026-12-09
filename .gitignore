@@ -1,3 +1,4 @@
 # 本地截图与调试脚本，不需要部署
 shots/
 .shot.py
+serve.cmd
