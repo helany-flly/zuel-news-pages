@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12457f">
+<meta name="format-detection" content="telephone=no">
+<title>中南财大 · 学院资讯</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="hero-text">
+      <h1>中南财大 · 学院资讯</h1>
+      <p id="updated">加载中…</p>
+    </div>
+    <span id="newBadge" class="badge" hidden></span>
+  </div>
+  <button id="favBar" class="favbar" type="button">
+    <span class="dot"></span>
+    <span class="fav-label">优先</span>
+    <span id="favName" class="fav-name">未设置</span>
+    <span class="fav-edit">修改 ›</span>
+  </button>
+</header>
+
+<nav id="siteChips" class="chips" aria-label="按学院筛选"></nav>
+<nav id="catChips" class="chips sub" aria-label="按分类筛选"></nav>
+
+<div class="search">
+  <input id="q" type="search" placeholder="搜索标题 / 摘要关键词" autocomplete="off" enterkeyhint="search">
+</div>
+
+<main id="list"></main>
+<div id="sentinel" class="sentinel"></div>
+<p id="footer" class="footer"></p>
+
+<!-- 详情 -->
+<div id="detail" class="sheet" hidden>
+  <div class="sheet-head">
+    <button class="icon-btn" id="detailClose" type="button" aria-label="返回">‹</button>
+    <strong id="detailTitleBar">详情</strong>
+    <span class="spacer"></span>
+  </div>
+  <div class="sheet-body" id="detailBody"></div>
+</div>
+
+<!-- 选学院 -->
+<div id="picker" class="sheet full" hidden>
+  <div class="picker-hero">
+    <h2>先选一下你的学院</h2>
+    <p>首页会把你的学院消息排在第一位，教务部/本科生院排第二，其余按原顺序。之后可随时在顶部「修改」里调整。</p>
+  </div>
+  <div class="picker-grid" id="pickerGrid"></div>
+  <button class="picker-skip" id="pickerSkip" type="button">先随便看看</button>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
