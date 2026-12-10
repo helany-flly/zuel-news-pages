@@ -62,19 +62,24 @@
   }
 
   /* ---------------- 排序权重 ---------------- */
+  /* 顺序：我的学院 → 教务部/本科生院 → 校级组织 → 其余学院 */
   function rankMap() {
-    var names = state.sites.map(function (s) { return s.name; });
     var rank = {};
     var i = 0;
     var fav = state.fav;
-    if (fav && names.indexOf(fav) >= 0) {
-      rank[fav] = i++;
-    }
-    names.forEach(function (n) {
-      if (n.indexOf('教务部') >= 0 && rank[n] === undefined) rank[n] = i++;
+    var sites = state.sites || [];
+    var has = function (n) {
+      return sites.some(function (s) { return s.name === n; });
+    };
+    if (fav && has(fav)) rank[fav] = i++;
+    sites.filter(function (s) { return s.kind === 'dept'; }).forEach(function (s) {
+      if (rank[s.name] === undefined) rank[s.name] = i++;
     });
-    names.forEach(function (n) {
-      if (rank[n] === undefined) rank[n] = i++;
+    sites.filter(function (s) { return s.kind === 'org'; }).forEach(function (s) {
+      if (rank[s.name] === undefined) rank[s.name] = i++;
+    });
+    sites.filter(function (s) { return (s.kind || 'college') === 'college'; }).forEach(function (s) {
+      if (rank[s.name] === undefined) rank[s.name] = i++;
     });
     return rank;
   }
