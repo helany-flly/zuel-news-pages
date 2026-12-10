@@ -95,7 +95,8 @@
         state.sites = data.sites || [];
         state.items = data.items || [];
         state.runId = data.run_id || '';
-        $('updated').textContent = '更新于 ' + timeLabel(data.updated_at);
+        $('updated').textContent = '更新于 ' + timeLabel(data.updated_at) +
+          ' · 共 ' + state.items.length + ' 条';
         var badge = $('newBadge');
         var n = state.items.filter(function (x) { return x.run_id === state.runId; }).length;
         if (n > 0) {
@@ -105,6 +106,7 @@
         renderChips();
         apply();
         maybeOnboard();
+        maybeShareHint();
       })
       .catch(function (err) {
         $('updated').textContent = '数据加载失败';
@@ -274,7 +276,23 @@
 
   /* ---------------- 选学院 ---------------- */
   function maybeOnboard() {
+    if (state.favFromUrl) return;   // 链接里带了学院（分享链接），直接生效
     if (!store('zuel_onboarded')) openPicker(true);
+  }
+
+  /* ---------------- 微信内分享引导 ---------------- */
+  function maybeShareHint() {
+    if (!/MicroMessenger/i.test(navigator.userAgent)) return;
+    if (store('zuel_share_hint') === '1') return;
+    var el = $('shareHint');
+    if (!el) return;
+    el.hidden = false;
+    var hide = function () {
+      el.hidden = true;
+      store('zuel_share_hint', '1');
+    };
+    el.addEventListener('click', hide);
+    setTimeout(hide, 8000);
   }
 
   function openPicker(isFirst) {
@@ -340,6 +358,9 @@
 
     $('favBar').addEventListener('click', function () { openPicker(false); });
 
+    // 点更新时间可以手动刷新（微信里没有下拉刷新）
+    $('updated').addEventListener('click', function () { location.reload(); });
+
     $('pickerGrid').addEventListener('click', function (e) {
       var b = e.target.closest('.pick');
       if (b) choose(b.dataset.name);
@@ -354,8 +375,26 @@
   }
 
   /* ---------------- 启动 ---------------- */
+  function favFromUrl() {
+    try {
+      var m = String(location.search).match(/[?&]fav=([^&]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   function init() {
-    state.fav = store('zuel_fav');
+    var uf = favFromUrl();
+    if (uf) {
+      // 分享链接里带了学院，直接当作用户选择
+      state.fav = uf;
+      state.favFromUrl = true;
+      store('zuel_fav', uf);
+      store('zuel_onboarded', '1');
+    } else {
+      state.fav = store('zuel_fav');
+    }
     $('favName').textContent = state.fav || '未设置';
     bind();
     load();

@@ -1,0 +1,22 @@
+{
+  "name": "中南财大 · 学院资讯",
+  "short_name": "财大资讯",
+  "description": "中南财经政法大学各学院与校级组织的通知公告聚合",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#12457f",
+  "theme_color": "#12457f",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -5,8 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12457f">
 <meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="中南财大资讯">
+
+<title>中南财大 · 学院资讯｜通知公告聚合</title>
+<meta name="description" content="中南财经政法大学 22 个学院、教务部/本科生院及校级组织的通知公告聚合，每天 08:00 / 18:00 自动更新。选好自己的学院，本院消息排最前。">
+
+<!-- 朋友圈 / 微信链接卡片 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="中南财大 · 学院资讯">
+<meta property="og:description" content="22 个学院 + 教务部 + 校级组织的通知公告聚合，每天自动更新。">
+<meta property="og:image" content="https://helany-flly.github.io/zuel-news-pages/assets/cover.png">
+<meta property="og:url" content="https://helany-flly.github.io/zuel-news-pages/">
+<meta property="og:site_name" content="中南财大资讯">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312457f'/%3E%3Crect x='24' y='46' width='52' height='9' rx='4' fill='%23ffd24d'/%3E%3C/svg%3E">
-<title>中南财大 · 学院资讯</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -38,6 +55,13 @@
 <div id="sentinel" class="sentinel"></div>
 <p id="footer" class="footer"></p>
 
+<div class="about">
+  <p><b>关于本站</b></p>
+  <p>汇总中南财经政法大学各学院、教务部/本科生院及校级组织官网的<b>通知公告</b>，每天 08:00 / 18:00 自动同步一次。</p>
+  <p>内容均为各官网公开发布的信息，本站仅做聚合与摘要，<b>不代表学校官方</b>；以原网页为准，重要事项请点「打开原文」核对。</p>
+  <p>想优先看自己学院的消息？点顶部「修改」选择学院即可，设置只保存在你本机。</p>
+</div>
+
 <!-- 详情 -->
 <div id="detail" class="sheet" hidden>
   <div class="sheet-head">
@@ -56,6 +80,12 @@
   </div>
   <div class="picker-grid" id="pickerGrid"></div>
   <button class="picker-skip" id="pickerSkip" type="button">先随便看看</button>
+</div>
+
+<!-- 微信内分享引导 -->
+<div id="shareHint" class="share-hint" hidden>
+  <div class="share-arrow">↗</div>
+  <div class="share-text">点右上角 <b>···</b> 分享给同学<br><span>或「添加到主屏幕」当 App 用</span></div>
 </div>
 
 <script src="assets/app.js"></script>
