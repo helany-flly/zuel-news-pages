@@ -283,16 +283,15 @@
   /* ---------------- 微信内分享引导 ---------------- */
   function maybeShareHint() {
     if (!/MicroMessenger/i.test(navigator.userAgent)) return;
-    if (store('zuel_share_hint') === '1') return;
+    if (store('zuel_share_hint')) return;
     var el = $('shareHint');
     if (!el) return;
+    // 一出现就记标记：只在第一次打开时提示一次，之后永不再弹
+    store('zuel_share_hint', '1');
     el.hidden = false;
-    var hide = function () {
-      el.hidden = true;
-      store('zuel_share_hint', '1');
-    };
+    var hide = function () { el.hidden = true; };
     el.addEventListener('click', hide);
-    setTimeout(hide, 8000);
+    setTimeout(hide, 5000);
   }
 
   function openPicker(isFirst) {
