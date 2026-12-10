@@ -121,6 +121,8 @@ main { padding: 0 12px; }
   align-items: center;
   gap: 8px;
   padding: 16px 2px 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40px;
 }
 .group-bar { width: 4px; height: 14px; border-radius: 2px; background: var(--blue); }
 .group-name { font-size: 14px; font-weight: 700; color: var(--blue); letter-spacing: .5px; }
@@ -140,11 +142,13 @@ main { padding: 0 12px; }
   padding: 14px 15px;
   border-radius: var(--radius);
   background: var(--card);
-  box-shadow: 0 1px 6px rgba(18,69,127,.06);
+  border: 1px solid #edf1f7;
   text-align: left;
-  transition: transform .12s ease;
+  /* 屏幕外的卡片不参与渲染，长列表滚动和退出都更轻 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
 }
-.card:active { transform: scale(.985); }
+.card:active { background: #f6f9fc; }
 
 .card-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .card-site { color: var(--blue); font-weight: 500; }
@@ -192,7 +196,7 @@ main { padding: 0 12px; }
 }
 .sheet-head .icon-btn { font-size: 26px; line-height: 1; padding: 0 6px; color: #fff; }
 .sheet-head .spacer { width: 30px; }
-.sheet-body { flex: 1; overflow-y: auto; padding: 14px 12px calc(24px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+.sheet-body { flex: 1; overflow-y: auto; padding: 14px 12px calc(24px + env(safe-area-inset-bottom)); }
 
 .d-card { padding: 18px 16px; border-radius: var(--radius); background: #fff; }
 .d-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
@@ -243,7 +247,6 @@ main { padding: 0 12px; }
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   padding: 14px 12px;
-  -webkit-overflow-scrolling: touch;
 }
 .pick {
   padding: 13px 12px;
@@ -300,9 +303,9 @@ a[href*="netlify.com"][class*="badge"] {
   gap: 12px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(8, 28, 52, .95);
+  background: rgba(8, 28, 52, .96);
   color: #fff;
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .12);
   box-shadow: 0 8px 24px rgba(8, 28, 52, .28);
 }
 .share-arrow { font-size: 22px; line-height: 1; color: #ffd24d; }
