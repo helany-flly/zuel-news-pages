@@ -4,6 +4,10 @@
 
   var DATA_URL = 'data/news.json';
   var PAGE = 20;
+  // 自动加载到此数量后停下，改由「继续加载」按钮手动加载。
+  // 目的是控制页面高度和 DOM 节点数：独立窗口（添加到主屏幕）退出时，
+  // 系统要对整页做快照回收，页面越长那一下越慢。
+  var MAX_AUTO = 100;
   var TEACHING = '教务部/本科生院';
 
   var state = {
@@ -208,9 +212,20 @@
     state.shown = end;
 
     var footer = $('footer');
-    if (!state.view.length) footer.textContent = '没有符合条件的消息';
-    else if (state.shown >= state.view.length) footer.textContent = '— 已经到底了 —';
-    else footer.textContent = '上滑加载更多';
+    var remain = state.view.length - state.shown;
+    if (!state.view.length) {
+      footer.textContent = '没有符合条件的消息';
+      footer.className = 'footer';
+    } else if (remain <= 0) {
+      footer.textContent = '— 已经到底了 —';
+      footer.className = 'footer';
+    } else if (state.shown >= MAX_AUTO) {
+      footer.className = 'footer footer-btn';
+      footer.textContent = '继续加载（还有 ' + remain + ' 条）';
+    } else {
+      footer.textContent = '上滑加载更多';
+      footer.className = 'footer';
+    }
   }
 
   /* ---------------- 详情 ---------------- */
@@ -388,9 +403,15 @@
     $('pickerSkip').addEventListener('click', function () { choose(''); });
 
     var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) showMore(false);
+      // 到上限后不再自动加载，避免页面无限变长
+      if (entries[0].isIntersecting && state.shown < MAX_AUTO) showMore(false);
     }, { rootMargin: '200px' });
     io.observe($('sentinel'));
+
+    // 「继续加载」手动触发
+    $('footer').addEventListener('click', function () {
+      if (state.shown >= MAX_AUTO && state.shown < state.view.length) showMore(false);
+    });
   }
 
   /* ---------------- 启动 ---------------- */
