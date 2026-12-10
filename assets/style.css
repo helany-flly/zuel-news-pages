@@ -281,17 +281,19 @@ main { padding: 0 12px; }
 /* 微信内分享引导 */
 .share-hint {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  left: 10px;
+  right: 10px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
   z-index: 90;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
   background: rgba(8, 28, 52, .95);
   color: #fff;
   backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(8, 28, 52, .28);
 }
 .share-arrow { font-size: 22px; line-height: 1; color: #ffd24d; }
 .share-text { font-size: 13px; line-height: 1.6; }
