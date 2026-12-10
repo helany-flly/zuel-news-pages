@@ -303,6 +303,22 @@ a[href*="netlify.com"][class*="badge"] {
   box-shadow: 0 8px 24px rgba(8, 28, 52, .28);
 }
 .share-arrow { font-size: 22px; line-height: 1; color: #ffd24d; }
-.share-text { font-size: 13px; line-height: 1.6; }
+.share-text { font-size: 13px; line-height: 1.6; flex: 1; }
 .share-text span { font-size: 12px; color: rgba(255, 255, 255, .62); }
+
+.share-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.share-close:active { background: rgba(255, 255, 255, .3); }
 

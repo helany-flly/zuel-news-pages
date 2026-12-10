@@ -281,17 +281,37 @@
   }
 
   /* ---------------- 微信内分享引导 ---------------- */
+  function isAddedToHome() {
+    try {
+      // iOS 添加到主屏幕后 navigator.standalone 为 true
+      if (window.navigator.standalone) return true;
+      // 安卓 PWA 独立窗口模式
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
   function maybeShareHint() {
     if (!/MicroMessenger/i.test(navigator.userAgent)) return;
-    if (store('zuel_share_hint')) return;
+    if (isAddedToHome()) return;          // 已经添加过，不再提示
+    if (store('zuel_share_hint')) return; // 每个设备只提示一次
     var el = $('shareHint');
     if (!el) return;
-    // 一出现就记标记：只在第一次打开时提示一次，之后永不再弹
-    store('zuel_share_hint', '1');
+
+    store('zuel_share_hint', '1');        // 一出现就记下，之后不再弹
     el.hidden = false;
+
     var hide = function () { el.hidden = true; };
+    var close = $('shareClose');
+    if (close) {
+      close.addEventListener('click', function (e) {
+        e.stopPropagation();
+        hide();
+      });
+    }
     el.addEventListener('click', hide);
-    setTimeout(hide, 5000);
+    setTimeout(hide, 6000);
   }
 
   function openPicker(isFirst) {
