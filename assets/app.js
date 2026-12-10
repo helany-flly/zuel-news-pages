@@ -273,7 +273,10 @@
   }
 
   function openPicker(isFirst) {
-    var list = state.sites.filter(function (s) { return s.name.indexOf('教务部') < 0; });
+    // 只让用户选学院；教务部和校级组织固定排在后面
+    var list = state.sites.filter(function (s) {
+      return (s.kind || 'college') === 'college';
+    });
     var html = '';
     list.forEach(function (s) {
       html += '<button class="pick' + (state.fav === s.name ? ' on' : '') + '" data-name="' + esc(s.name) + '">' +
