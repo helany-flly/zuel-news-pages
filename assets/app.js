@@ -430,8 +430,9 @@
     if (!el) return;
     var host = String(location.hostname || '');
     if (host.indexOf('github.io') >= 0) {
-      el.href = 'https://zuel-news.netlify.app/';
-      el.textContent = 'zuel-news.netlify.app';
+      // 主站已有；Netlify 备用站已停更，不再推荐
+      var row = el.parentElement;
+      if (row) row.hidden = true;
     } else {
       el.href = 'https://helany-flly.github.io/zuel-news-pages/';
       el.textContent = 'helany-flly.github.io/zuel-news-pages';
