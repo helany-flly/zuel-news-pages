@@ -424,6 +424,20 @@
     }
   }
 
+  /* ---------------- 备用站点（按当前域名互指） ---------------- */
+  function setMirror() {
+    var el = document.getElementById('mirrorLink');
+    if (!el) return;
+    var host = String(location.hostname || '');
+    if (host.indexOf('github.io') >= 0) {
+      el.href = 'https://zuel-news.netlify.app/';
+      el.textContent = 'zuel-news.netlify.app';
+    } else {
+      el.href = 'https://helany-flly.github.io/zuel-news-pages/';
+      el.textContent = 'helany-flly.github.io/zuel-news-pages';
+    }
+  }
+
   function init() {
     var uf = favFromUrl();
     if (uf) {
@@ -436,6 +450,7 @@
       state.fav = store('zuel_fav');
     }
     $('favName').textContent = state.fav || '未设置';
+    setMirror();
     bind();
     load();
   }
