@@ -163,10 +163,11 @@
     });
 
     rows.sort(function (a, b) {
+      // 先按日期倒序（新 → 旧），同一天内按站点顺序
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       var ra = rank[a.site] === undefined ? 999 : rank[a.site];
       var rb = rank[b.site] === undefined ? 999 : rank[b.site];
       if (ra !== rb) return ra - rb;
-      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.id < b.id ? 1 : -1;
     });
 
@@ -182,20 +183,12 @@
     if (!first && start >= end) return;
 
     var html = '';
-    var prevSite = start > 0 ? state.view[start - 1].site : '';
     for (var i = start; i < end; i++) {
       var it = state.view[i];
-      var header = '';
-      if (!state.site && it.site !== prevSite) {
-        header = '<div class="group"><span class="group-bar"></span><span class="group-name">' + esc(it.site) + '</span>' +
-          (state.fav && it.site === state.fav ? '<span class="group-tag">我的学院</span>' : '') + '</div>';
-      }
-      prevSite = it.site;
-
       var tags = (it.categories || []).map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('');
       var isNew = state.runId && it.run_id === state.runId;
 
-      html += header +
+      html +=
         '<button class="card" data-id="' + esc(it.id) + '">' +
           '<span class="card-meta">' +
             (isNew ? '<span class="badge-new">NEW</span>' : '') +
